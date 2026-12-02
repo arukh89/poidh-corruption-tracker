@@ -185,7 +185,7 @@ function openDetail(id){
  <button class="primary" onclick="document.getElementById('detail').close()">Close</button>`;
  $("detail").showModal();
 }
-["q","fPerson","fOrg","fCat","fStatus","fFrom","fTo"].forEach(id=>$(id).addEventListener("input",render));
+["q","fPerson","fOrg","fCat","fStatus","fFrom","fTo"].forEach(id=>{$(id).addEventListener("input",render);$(id).addEventListener("change",render);});
 $("reset").addEventListener("click",()=>{["q","fPerson","fOrg","fCat","fStatus","fFrom","fTo"].forEach(id=>$(id).value="");render();});
 render();
 </script>
