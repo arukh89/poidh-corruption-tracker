@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>American Political Corruption Tracker — poidh bounty #1577</title>
+<meta name="description" content="A sourced, status-labeled database of reported corruption, conflicts of interest, and abuses of power in American politics from January 20, 2025. Allegations, documented facts, investigations, and official findings — clearly distinguished.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="American Political Corruption Tracker">
+<meta property="og:description" content="Every entry sourced and status-labeled: allegation, documented fact, investigation, or official finding. Built for poidh bounty #1577.">
+<meta property="og:image" content="https://poidh-corruption-tracker.vercel.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="American Political Corruption Tracker">
+<meta name="twitter:description" content="Sourced, status-labeled tracking of corruption allegations and findings from Jan 20, 2025. poidh bounty #1577.">
+<meta name="twitter:image" content="https://poidh-corruption-tracker.vercel.app/og.png">
+<style>
+:root{--ink:#16233c;--muted:#5b6b85;--line:#dbe2ee;--bg:#f4f6fb;--card:#fff;--accent:#c93031;--fact:#1e7d46;--alleg:#b26a00;--inv:#2563eb;--find:#7c3aed}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#0d1b30;color:#fff;padding:2rem 1rem 1.4rem}
+.wrap{max-width:1180px;margin:0 auto;padding:0 1rem}
+header h1{margin:0 0 .4rem;font-size:clamp(1.5rem,3.4vw,2.3rem)}
+header p{margin:.2rem 0;color:#c4d2e8;max-width:70ch}
+header a{color:#ffb3b3}
+.stats{display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem}
+.stat{background:#16294a;border:1px solid #2a4470;border-radius:10px;padding:.6rem 1rem}
+.stat b{display:block;font-size:1.3rem}.stat span{color:#a9bedd;font-size:.8rem}
+main{padding:1.2rem 0 3rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;margin-bottom:1rem}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.7rem}
+label{font-size:.78rem;font-weight:600;color:var(--muted);display:block;margin-bottom:.25rem}
+input,select{width:100%;padding:.5rem;border:1px solid var(--line);border-radius:8px;font-size:.92rem;background:#fff}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:.5rem .9rem;font-size:.9rem}
+button.primary{background:var(--ink);color:#fff;border-color:var(--ink)}
+.legend{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem;font-size:.82rem;color:var(--muted)}
+.badge{display:inline-block;padding:.12rem .55rem;border-radius:999px;font-size:.72rem;font-weight:700;color:#fff;vertical-align:middle}
+.b-documented_fact{background:var(--fact)}.b-allegation{background:var(--alleg)}.b-investigation{background:var(--inv)}.b-official_finding{background:var(--find)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:1rem;cursor:pointer}
+.card:hover{border-color:#9fb3d1}
+.card h3{margin:.45rem 0 .35rem;font-size:1.02rem}
+.card .meta{font-size:.8rem;color:var(--muted)}
+.card p{font-size:.9rem;color:#33415c;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chip{display:inline-block;background:#eef2fa;border:1px solid var(--line);border-radius:999px;padding:.08rem .5rem;font-size:.74rem;margin:.12rem .15rem 0 0}
+.money{font-weight:700;color:#8a5a00}
+h2{margin:.2rem 0 .8rem;font-size:1.15rem}
+.tl{position:relative;margin-left:.6rem;border-left:3px solid var(--line);padding-left:1.2rem}
+.tl-item{position:relative;padding:.35rem 0 .9rem;cursor:pointer}
+.tl-dot{position:absolute;left:-1.62rem;top:.55rem;width:.8rem;height:.8rem;border-radius:50%}
+.tl-item .d{font-size:.78rem;color:var(--muted);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem;border-bottom:1px solid var(--line);vertical-align:top}
+dialog{border:none;border-radius:14px;max-width:760px;width:92vw;padding:0}
+dialog::backdrop{background:rgba(10,18,34,.55)}
+.dlg{padding:1.3rem}.dlg h3{margin:.4rem 0}
+.dlg a{color:var(--inv)}
+svg{width:100%;height:auto;background:#fbfcfe;border:1px solid var(--line);border-radius:10px}
+footer{color:var(--muted);font-size:.85rem;padding:1rem 0 2.5rem}
+.small{font-size:.83rem;color:var(--muted)}
+@media(max-width:640px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>American Political Corruption Tracker</h1>
+<p>A living database of reported corruption, conflicts of interest, and abuses of power involving Donald Trump, his administration, and Republican officials — from January 20, 2025. Every entry is sourced and labeled as an <b>allegation</b>, a <b>documented fact</b>, an <b>investigation</b>, or an <b>official finding</b>, so claims are never presented as proven facts.</p>
+<p>Built for <a href="https://poidh.xyz/base/bounty/1577">poidh bounty #1577</a> · Free and open source · <a href="data.json" download>Download JSON</a> · <a href="data.csv" download>Download CSV</a></p>
+<div class="stats" id="stats"></div>
+</div></header>
+<main><div class="wrap">
+<section class="panel" aria-label="Filters">
+<div class="filters">
+<div><label for="q">Search</label><input id="q" type="search" placeholder="Keyword, person, organization…"></div>
+<div><label for="fPerson">Person</label><select id="fPerson"><option value="">All people</option></select></div>
+<div><label for="fOrg">Organization</label><select id="fOrg"><option value="">All organizations</option></select></div>
+<div><label for="fCat">Category</label><select id="fCat"><option value="">All categories</option></select></div>
+<div><label for="fStatus">Status</label><select id="fStatus"><option value="">All statuses</option>
+<option value="documented_fact">Documented fact</option><option value="allegation">Allegation</option>
+<option value="investigation">Investigation</option><option value="official_finding">Official finding</option></select></div>
+<div><label for="fFrom">From date</label><input id="fFrom" type="date" min="2025-01-20"></div>
+<div><label for="fTo">To date</label><input id="fTo" type="date"></div>
+<div><label>&nbsp;</label><button id="reset" type="button">Reset filters</button></div>
+</div>
+<div class="legend">
+<span><span class="badge b-documented_fact">Documented fact</span> primary records / uncontested reporting</span>
+<span><span class="badge b-allegation">Allegation</span> claimed by a named source, not adjudicated</span>
+<span><span class="badge b-investigation">Investigation</span> opened or formally requested</span>
+<span><span class="badge b-official_finding">Official finding</span> court or official ruling</span>
+</div>
+<p class="small" id="count"></p>
+</section>
+
+<section><h2>Events</h2><div class="grid" id="cards"></div></section>
+
+<section class="panel" style="margin-top:1rem"><h2>Timeline</h2><div class="tl" id="timeline"></div></section>
+
+<section class="panel"><h2>Follow the money</h2>
+<p class="small">Only figures reported by the cited sources are listed, with a note on exactly what each number represents. Amounts are not additive — they measure different things (allocations, estimates, fines, reported income).</p>
+<table><thead><tr><th>Amount (USD)</th><th>Event</th><th>What the figure is</th><th>Status</th></tr></thead><tbody id="moneyBody"></tbody></table></section>
+
+<section class="panel"><h2>Relationships</h2>
+<p class="small">People and organizations that appear together in the same events. Click a node to filter the database to that entity. Node size reflects how many events mention the entity.</p>
+<div id="network"></div></section>
+
+<section class="panel"><h2>Methodology &amp; attribution</h2>
+<p>Events are drawn from credible investigative journalism, public records, court documents, government databases, and watchdog reporting. Each entry stores the actual source URLs used, attributes claims to their sources, and includes official responses where the cited reporting provides them. Dates and amounts come only from the cited sources.</p>
+<p><b>Adding new information:</b> append an event object to <code>data.json</code> (id, date, title, category, status, people, organizations, money fields, attributed summary, sources), regenerate <code>data.csv</code>, and reload — all views derive from the dataset. If an event's status changes, update it and keep the original sources alongside the new one. Full instructions are in the project README.</p>
+<p>All reporting remains the work of its original creators. This tracker links to originals and encourages readers to explore and support them; inclusion here does not imply any source's endorsement of this project. This application was created for <a href="https://poidh.xyz/base/bounty/1577">poidh bounty #1577</a>.</p>
+</section>
+</div></main>
+<footer><div class="wrap">American Political Corruption Tracker · Coverage from January 20, 2025 · Dataset: <a href="data.json" download>data.json</a> / <a href="data.csv" download>data.csv</a> · <a href="https://poidh.xyz/base/bounty/1577">poidh bounty #1577</a></div></footer>
+
+<dialog id="detail"><div class="dlg" id="detailBody"></div></dialog>
+
+<script>
+const DATA = {"title": "American Political Corruption Tracker", "bounty_url": "https://poidh.xyz/base/bounty/1577", "coverage_start": "2025-01-20", "generated": "2026-12-03", "status_definitions": {"documented_fact": "Established by primary records or uncontested reporting (orders, filings, official actions).", "allegation": "Claimed by a named source, lawmaker, watchdog, or expert; not adjudicated. Summaries attribute the claim.", "investigation": "An investigation or inquiry has been opened or formally requested; no conclusion reached.", "official_finding": "A court, inspector general, or other official body has issued a ruling or finding."}, "events": [{"id": "ethics-pledge-rescinded", "date": "2025-01-20", "date_precision": "day", "title": "Day-one order rescinds Biden-era ethics pledge for appointees", "category": "Ethics Rules", "status": "documented_fact", "people": ["Donald Trump"], "organizations": ["The White House"], "money_usd": null, "money_note": "", "summary": "Executive Order 14148, signed January 20, 2025, rescinded Executive Order 13989, which had required executive-branch appointees to sign an ethics pledge restricting lobbyist gifts and revolving-door employment. COSSA and law-firm analyses of the order confirm the rescission; critics quoted in AP coverage called the move a rollback of gift and lobbying restrictions, while the White House did not at the time announce a replacement ethics order.", "sources": [{"name": "COSSA summary of EO 14148", "url": "https://cossa.org/president-trump-rescinds-executive-orders-impacting-executive-personnel-ethics-commitments-and-census-parameters/?ref=readtangle.com"}, {"name": "Crowell & Moring client alert (PDF)", "url": "https://www.crowell.com/print/v2/content/103988/president-trump-rescinds-78-executive-orders-and-presidential-memorandums.pdf"}]}, {"id": "jan6-pardons", "date": "2025-01-20", "date_precision": "day", "title": "Proclamation 10887 pardons January 6 defendants, commutes 14 sentences", "category": "Pardons & Clemency", "status": "documented_fact", "people": ["Donald Trump", "Stewart Rhodes", "Kelly Meggs", "Ethan Nordean", "Joseph Biggs"], "organizations": ["The White House", "Oath Keepers", "Proud Boys"], "money_usd": null, "money_note": "", "summary": "The proclamation itself grants a full, complete and unconditional pardon to individuals convicted of offenses related to events at or near the U.S. Capitol on January 6, 2021, and commutes the sentences of 14 named individuals, including Oath Keepers founder Stewart Rhodes and Proud Boys leaders, to time served. The proclamation text describes the prior proceedings as a grave national injustice; former Attorney General Merrick Garland described the clemency as encouraging future political violence, according to contemporaneous reporting summarized in reference coverage.", "sources": [{"name": "White House proclamation text", "url": "https://www.whitehouse.gov/Presidential-actions/2025/01/granting-pardons-and-commutation-of-sentences-for-certain-offenses-relating-to-the-events-at-or-near-the-united-states-capitol-on-january-6-2021/"}, {"name": "govinfo DCPD-202500112 (PDF)", "url": "https://www.govinfo.gov/content/pkg/DCPD-202500112/pdf/DCPD-202500112.pdf"}]}, {"id": "ig-firings", "date": "2025-01-24", "date_precision": "day", "title": "At least 17 inspectors general fired in late-night purge", "category": "Oversight & Watchdogs", "status": "documented_fact", "people": ["Donald Trump", "Phyllis Fong", "Robert Storch", "Christi Grimm", "Michael Missal", "Hannibal Ware"], "organizations": ["Council of the Inspectors General on Integrity and Efficiency", "U.S. Department of Defense", "U.S. Department of Agriculture"], "money_usd": null, "money_note": "", "summary": "On the night of January 24, 2025, at least 17 federal inspectors general received termination emails citing changing priorities. A January 31 Senate letter states Congress received neither the 30-day notice nor the substantive rationale required by the Inspector General Act as amended in 2022, and argues the removals did not comply with the law; the administration maintained the president has authority to remove inspectors general. A federal court later ruled on the legality of the process (see September 24, 2025 entry).", "sources": [{"name": "Senate HSGAC letter, Jan 31 2025 (PDF)", "url": "https://www.hsgac.senate.gov/wp-content/uploads/IG-Removal-Letter-Final-2.pdf"}, {"name": "Economic Policy Institute policy watch", "url": "https://www.epi.org/policywatch/trump-fires-17-inspectors-general/"}]}, {"id": "fcpa-pause", "date": "2025-02-10", "date_precision": "day", "title": "Executive order pauses Foreign Corrupt Practices Act enforcement", "category": "Anti-Corruption Enforcement", "status": "documented_fact", "people": ["Donald Trump", "Pam Bondi"], "organizations": ["U.S. Department of Justice"], "money_usd": null, "money_note": "", "summary": "On February 10, 2025, President Trump directed Attorney General Pam Bondi to pause FCPA enforcement for 180 days and review enforcement guidelines, following a February 5 Bondi memorandum redirecting the FCPA unit toward cases involving transnational criminal organizations and cartels. Legal analyses by Cleary Gottlieb and WilmerHale confirm the pause and note that FCPA enforcement activity fell sharply in 2025, with new narrower guidelines issued in June 2025. The FCPA itself, which prohibits bribing foreign officials to obtain business, was not repealed.", "sources": [{"name": "Cleary Gottlieb alert memo", "url": "https://www.clearygottlieb.com/news-and-insights/publication-listing/president-trump-issues-executive-order-pausing-fcpa-enforcement"}, {"name": "WilmerHale FCPA year-in-review", "url": "https://www.wilmerhale.com/en/insights/client-alerts/20260128-fcpa-year-in-review-2025-developments-and-predictions-for-2026"}]}, {"id": "adams-doj-order", "date": "2025-02-10", "date_precision": "day", "title": "DOJ orders Adams corruption case dropped; prosecutor alleges quid pro quo", "category": "Dropped Cases", "status": "allegation", "people": ["Eric Adams", "Emil Bove", "Danielle Sassoon", "Pam Bondi"], "organizations": ["U.S. Department of Justice", "U.S. Attorney's Office for the Southern District of New York"], "money_usd": null, "money_note": "", "summary": "NPR reported that on February 10, 2025, acting Deputy Attorney General Emil Bove instructed prosecutors to drop federal corruption charges against New York City Mayor Eric Adams. Acting U.S. Attorney Danielle Sassoon resigned on February 13 rather than comply; in her resignation letter she alleged the dismissal was intended as a quid pro quo in which Adams would assist the administration's enforcement priorities, an allegation the Justice Department disputed. Senior prosecutors John Keller and Kevin Driscoll also resigned, per NPR. Adams had pleaded not guilty to the charges.", "sources": [{"name": "NPR via WHRO, Feb 13 2025", "url": "https://www.whro.org/2025-02-13/3-top-u-s-prosecutors-resign-over-order-to-drop-nyc-mayor-eric-adams-corruption-case"}, {"name": "Reference summary of DOJ resignations", "url": "https://en.wikipedia.org/wiki/2025_U.S._Department_of_Justice_resignations"}]}, {"id": "sec-coinbase", "date": "2025-02-27", "date_precision": "day", "title": "SEC dismisses its enforcement case against Coinbase", "category": "Regulatory Enforcement", "status": "documented_fact", "people": ["Mark Uyeda", "Caroline Crenshaw"], "organizations": ["U.S. Securities and Exchange Commission", "Coinbase"], "money_usd": null, "money_note": "", "summary": "The SEC announced on February 27, 2025 that it had filed a joint stipulation to dismiss its civil enforcement action against Coinbase, stating the decision rested on its judgment that dismissal would facilitate reform of its crypto regulatory approach and not on any assessment of the merits of the claims. Commissioner Caroline Crenshaw dissented, calling the reversal unprecedented; CoinDesk reported the dismissal was with prejudice, meaning the case cannot be refiled.", "sources": [{"name": "SEC press release 2025-47", "url": "https://www.sec.gov/newsroom/press-releases/2025-47?ref=onepagecrypto.com"}, {"name": "CoinDesk, Feb 27 2025", "url": "https://www.coindesk.com/policy/2025/02/27/coinbase-case-dropped-by-u-s-sec-as-agency-reverses-crypto-stance"}]}, {"id": "adams-dismissal", "date": "2025-04-02", "date_precision": "day", "title": "Judge dismisses Adams case with prejudice, declining DOJ's requested terms", "category": "Dropped Cases", "status": "official_finding", "people": ["Dale Ho", "Eric Adams"], "organizations": ["U.S. District Court for the Southern District of New York", "U.S. Department of Justice"], "money_usd": null, "money_note": "", "summary": "In an April 2, 2025 opinion and order, Judge Dale Ho dismissed the indictment against Mayor Adams with prejudice, rejecting the Justice Department's request for dismissal without prejudice. The court wrote that dismissal without prejudice would create the perception that the mayor's freedom depended on carrying out the administration's immigration enforcement priorities, while clarifying that its decision was not about whether Adams was innocent or guilty and that it could not force the Justice Department to prosecute.", "sources": [{"name": "Court opinion and order (PDF via DocumentCloud)", "url": "https://s3.documentcloud.org/documents/25877164/judge-ho-ruling-040225.pdf"}, {"name": "AP via WAMC, Apr 2 2025", "url": "https://www.wamc.org/news/2025-04-02/judge-dismisses-corruption-case-against-new-york-city-mayor-eric-adams?_amp=true"}]}, {"id": "trump-coin-dinner", "date": "2025-04-23", "date_precision": "day", "title": "Top $TRUMP holders offered private dinner with the president", "category": "Crypto & Access", "status": "allegation", "people": ["Donald Trump", "Justin Sun", "Adam Schiff", "Elizabeth Warren"], "organizations": ["CIC Digital LLC", "Fight Fight Fight LLC", "U.S. Office of Government Ethics"], "money_usd": 350000000, "money_note": "Senate letter cites reporting that the $TRUMP project had generated at least $350M for Trump-tied entities by spring 2025 (Financial Times analysis, March 2025).", "summary": "On April 23, 2025, the $TRUMP meme coin website announced a May 22 gala dinner for the top 220 holders, with a VIP reception for the top 25. Senators Adam Schiff and Elizabeth Warren asked the Office of Government Ethics for an urgent inquiry, alleging a severe risk of pay-to-play corruption and foreign influence; the White House argued the dinner posed no conflict because the president's assets are managed by his adult sons and that he attended in his personal time, per contemporaneous reporting. NPR reported that TRON founder Justin Sun, then facing an SEC case the agency had asked a court to halt in February, was the top holder.", "sources": [{"name": "Schiff/Warren letter to OGE, Apr 25 2025 (PDF)", "url": "https://www.schiff.senate.gov/wp-content/uploads/2025/04/2025.04.25_Sens_Schiff___Warren_Letter_to_OGE_on_Meme_Coin_Dinner.pdf?ref=dc.finance"}, {"name": "NPR via WAMC, May 22 2025", "url": "https://www.wamc.org/2025-05-22/raising-ethics-questions-top-trump-meme-coin-investors-to-dine-with-president-tonight"}]}, {"id": "qatar-plane", "date": "2025-05-11", "date_precision": "day", "title": "Qatar offers Boeing 747-8 for use as Air Force One", "category": "Foreign Gifts & Emoluments", "status": "allegation", "people": ["Donald Trump", "Richard Briffault"], "organizations": ["Government of Qatar", "U.S. Department of Defense", "Trump Presidential Library Foundation"], "money_usd": 400000000, "money_note": "Estimated value of about $400M if new, per New York Times reporting summarized by FactCheck.org.", "summary": "News reports on May 11, 2025 said the administration was preparing to accept a Qatari Boeing 747-8, to be used as Air Force One and later transferred to the Trump Presidential Library Foundation. Ethics experts quoted by NPR argued acceptance would violate the Foreign Emoluments Clause without congressional consent; President Trump said the plane was a gift to the Department of Defense, not to him, and that he would not use it after leaving office. FactCheck.org summarized legal experts as divided on whether a gift to the government for official use would be legal, while agreeing a later transfer to the library raised distinct legal problems.", "sources": [{"name": "NPR via WHRO, May 12 2025", "url": "https://www.whro.org/2025-05-12/ethics-experts-worry-about-the-implications-of-trump-accepting-qatars-luxury-plane"}, {"name": "FactCheck.org explainer", "url": "https://www.factcheck.org/2025/05/unwrapping-qatars-400-million-winged-gift-to-trump/"}]}, {"id": "doge-ethics-investigation", "date": "2025-05-29", "date_precision": "day", "title": "Senators urge criminal ethics investigation of DOGE employees", "category": "Conflicts of Interest", "status": "investigation", "people": ["Tom Krause", "Gavin Kliger", "Elizabeth Warren", "Jack Reed", "Ron Wyden"], "organizations": ["Department of Government Efficiency", "U.S. Department of the Treasury", "Consumer Financial Protection Bureau", "Intuit"], "money_usd": 715000, "money_note": "Senate release, citing ProPublica, says DOGE aide Gavin Kliger held as much as $715,000 in companies CFPB employees are forbidden from owning.", "summary": "On May 29, 2025, Senators Warren, Reed, and Wyden asked the Justice Department, the Office of Government Ethics, and inspectors general to investigate whether DOGE employees violated federal ethics law by working on agency dismantling while holding stock in affected companies. The letter cites Politico reporting on Treasury DOGE leader Tom Krause's bank and tech holdings and ProPublica reporting that CFPB aide Gavin Kliger participated in layoffs days after ethics officials warned him about barred holdings. The letter requests an investigation; it does not itself establish a violation.", "sources": [{"name": "Senate release and letter, May 29 2025", "url": "https://www.reed.senate.gov/news/releases/reed-warren-wyden-urge-investigation-to-determine-if-doge-employees-committed-criminal-violations-of-federal-ethics-laws"}]}, {"id": "doge-100", "date": "2025-06-01", "date_precision": "month", "title": "ProPublica identifies 100+ DOGE staff, flags conflict patterns", "category": "Conflicts of Interest", "status": "allegation", "people": ["Elon Musk"], "organizations": ["Department of Government Efficiency", "ProPublica", "Consumer Financial Protection Bureau"], "money_usd": null, "money_note": "", "summary": "ProPublica's DOGE tracker, republished by Government Executive in June 2025, identified more than 100 DOGE members and reported that at least 23 were making cuts at agencies that regulate industries that had employed them, potentially posing significant conflicts of interest, and that at least 12 remained on paper employees or advisers of their prior companies. ProPublica framed these as potential conflicts documented from resumes and financial disclosures, not as adjudicated violations.", "sources": [{"name": "ProPublica DOGE 100 via Government Executive", "url": "https://www.govexec.com/management/2025/06/doge-100-musk-out-more-100-his-followers-remain-implement-trumps-blueprint/405966/?oref=ge-topic-lander-top-story"}]}, {"id": "financial-disclosure", "date": "2025-06-13", "date_precision": "day", "title": "Trump disclosure reports $57.4M from World Liberty token sales", "category": "Crypto & Disclosure", "status": "documented_fact", "people": ["Donald Trump"], "organizations": ["World Liberty Financial", "DT Marks DEFI LLC", "U.S. Office of Government Ethics"], "money_usd": 57400000, "money_note": "Approximately $57.4M in 2024 token-sale income attributed to World Liberty Financial in the OGE Form 278e signed June 13, 2025, per a document-based review of the filing.", "summary": "President Trump's annual public financial disclosure (OGE Form 278e), signed June 13, 2025 and covering calendar year 2024, reports about $57.4 million in token-sale income attributed to World Liberty Financial, the crypto venture co-founded by Trump family members, according to a document-based review of the filing. The disclosure is a transparency filing required by law; it documents reported income and holdings and does not itself allege wrongdoing.", "sources": [{"name": "Document-based review of OGE filings (PDF)", "url": "https://appliedcontexts.com/proof/casemate-financial-disclosure-review-v1.pdf"}]}, {"id": "detention-funding", "date": "2025-07-04", "date_precision": "day", "title": "Budget law allocates $45B for ICE detention; watchdogs flag donor ties", "category": "Immigration Contracts", "status": "allegation", "people": ["Donald Trump"], "organizations": ["U.S. Immigration and Customs Enforcement", "The GEO Group", "CoreCivic", "Citizens for Responsibility and Ethics in Washington"], "money_usd": 45000000000, "money_note": "$45B allocated for ICE detention capacity through FY2029 under Public Law 119-21, signed July 4, 2025, per the U.S. Government Accountability Office (GAO-27-108665).", "summary": "Public Law 119-21, signed July 4, 2025, provided ICE $45 billion for detention capacity through fiscal year 2029, according to the U.S. Government Accountability Office. NPR analysis of the funding notes the detention money would mainly flow to the two corporations that already run most immigrant detention centers, CoreCivic and the GEO Group. Watchdog analyses synthesized in coverage link the expanded detention contracting to those companies' campaign and lobbying ties to Republican officials and the Trump campaign; that donor-influence connection is an analytical allegation by watchdogs, not an adjudicated finding.", "sources": [{"name": "U.S. Government Accountability Office, Immigration Detention report GAO-27-108665", "url": "https://www.gao.gov/products/gao-27-108665"}, {"name": "Factually synthesis of detention-contract reporting", "url": "https://factually.co/fact-checks/justice/private-prison-companies-new-ice-detention-contracts-since-one-big-beautiful-bill-4d4598"}]}, {"id": "ig-court-ruling", "date": "2025-09-24", "date_precision": "day", "title": "Court rules inspector-general firings violated federal law", "category": "Oversight & Watchdogs", "status": "official_finding", "people": ["Ana Reyes", "Donald Trump"], "organizations": ["U.S. District Court for the District of Columbia"], "money_usd": null, "money_note": "", "summary": "On September 24, 2025, District Judge Ana Reyes held that President Trump violated the Inspector General Act by firing 17 inspectors general without the required 30-day notice and substantive rationale to Congress, calling the violation obvious, but declined to order reinstatement because the plaintiffs could not show irreparable harm and the president could lawfully remove them after providing notice. Government Executive and Federal Week reported the ruling; the court deferred back-pay questions pending a related Supreme Court case.", "sources": [{"name": "Government Executive, Sep 25 2025", "url": "https://www.govexec.com/oversight/2025/09/fired-watchdogs-cant-be-reinstated-despite-trumps-obvious-law-breaking-court-decides/408387/"}]}, {"id": "cz-pardon", "date": "2025-10-23", "date_precision": "day", "title": "Trump pardons Binance founder Changpeng Zhao", "category": "Pardons & Clemency", "status": "documented_fact", "people": ["Donald Trump", "Changpeng Zhao", "Karoline Leavitt"], "organizations": ["Binance", "World Liberty Financial", "The White House"], "money_usd": 50000000, "money_note": "Zhao's 2023 personal fine was $50M, per FactCheck.org; he also served a four-month sentence before the pardon.", "summary": "On October 23, 2025, President Trump granted a full pardon to Binance founder Changpeng Zhao, who had pleaded guilty in 2023 to anti-money-laundering violations and served four months in prison. White House Press Secretary Karoline Leavitt said the president exercised his constitutional authority and that the counsel's office thoroughly reviewed the request. TechCrunch and FactCheck.org reported that Binance had business dealings benefiting World Liberty Financial, the Trump family's crypto venture, and that ethics experts raised conflict-of-interest concerns about the pardon; no official finding of a corrupt motive has been made.", "sources": [{"name": "TechCrunch, Oct 23 2025", "url": "https://techcrunch.com/2025/10/23/trump-pardons-binance-founder-changpeng-zhao/"}, {"name": "FactCheck.org pardon explainer", "url": "https://www.factcheck.org/2025/11/addressing-trumps-claims-about-the-pardon-of-binance-founder/"}]}]};
+const EVENTS = DATA.events.slice().sort((a,b)=>a.date.localeCompare(b.date));
+const LABEL={documented_fact:"Documented fact",allegation:"Allegation",investigation:"Investigation",official_finding:"Official finding"};
+const COLOR={documented_fact:"#1e7d46",allegation:"#b26a00",investigation:"#2563eb",official_finding:"#7c3aed"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt$=n=>n==null?"":"$"+Number(n).toLocaleString("en-US");
+const fmtDate=e=>e.date_precision==="month"?e.date.slice(0,7)+" (month)":e.date;
+
+function fillSelect(id,vals){const s=$(id);[...new Set(vals)].sort().forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;s.appendChild(o);});}
+fillSelect("fPerson",EVENTS.flatMap(e=>e.people));
+fillSelect("fOrg",EVENTS.flatMap(e=>e.organizations));
+fillSelect("fCat",EVENTS.map(e=>e.category));
+
+function filtered(){
+ const q=$("q").value.trim().toLowerCase(),p=$("fPerson").value,o=$("fOrg").value,c=$("fCat").value,st=$("fStatus").value,from=$("fFrom").value,to=$("fTo").value;
+ return EVENTS.filter(e=>{
+  if(p&&!e.people.includes(p))return false;
+  if(o&&!e.organizations.includes(o))return false;
+  if(c&&e.category!==c)return false;
+  if(st&&e.status!==st)return false;
+  if(from&&e.date<from)return false;
+  if(to&&e.date>to)return false;
+  if(q){const hay=(e.title+" "+e.summary+" "+e.category+" "+e.people.join(" ")+" "+e.organizations.join(" ")).toLowerCase();if(!hay.includes(q))return false;}
+  return true;});
+}
+function badge(e){return `<span class="badge b-${e.status}">${LABEL[e.status]}</span>`;}
+function render(){
+ const list=filtered();
+ $("count").textContent=list.length+" of "+EVENTS.length+" events shown.";
+ $("stats").innerHTML=[["Events tracked",EVENTS.length],["Sources cited",EVENTS.reduce((n,e)=>n+e.sources.length,0)],["Categories",new Set(EVENTS.map(e=>e.category)).size],["Official findings",EVENTS.filter(e=>e.status==="official_finding").length]].map(([l,v])=>`<div class="stat"><b>${v}</b><span>${l}</span></div>`).join("");
+ $("cards").innerHTML=list.length?list.map(e=>`<article class="card" data-id="${e.id}" tabindex="0">
+   ${badge(e)} <span class="meta">${fmtDate(e)} · ${esc(e.category)}</span>
+   <h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>
+   ${e.money_usd!=null?`<div class="money">${fmt$(e.money_usd)}</div>`:""}
+   <div>${e.people.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}${e.organizations.map(x=>`<span class="chip">${esc(x)}</span>`).join("")}</div>
+   <div class="meta" style="margin-top:.5rem">${e.sources.length} source(s) — click for detail</div></article>`).join("")
+  :"<p>No events match these filters.</p>";
+ $("timeline").innerHTML=list.map(e=>`<div class="tl-item" data-id="${e.id}"><span class="tl-dot" style="background:${COLOR[e.status]}"></span><div class="d">${fmtDate(e)}</div><div>${badge(e)} ${esc(e.title)}</div></div>`).join("");
+ const money=list.filter(e=>e.money_usd!=null).sort((a,b)=>b.money_usd-a.money_usd);
+ $("moneyBody").innerHTML=money.length?money.map(e=>`<tr><td class="money">${fmt$(e.money_usd)}</td><td><a href="#" data-id="${e.id}" class="mlink">${esc(e.title)}</a><div class="small">${fmtDate(e)}</div></td><td>${esc(e.money_note)}</td><td>${badge(e)}</td></tr>`).join(""):"<tr><td colspan='4'>No sourced figures in the current filter.</td></tr>";
+ renderNetwork(list);
+ document.querySelectorAll("[data-id]").forEach(el=>el.addEventListener("click",ev=>{ev.preventDefault();openDetail(el.dataset.id);}));
+}
+function renderNetwork(list){
+ const freq=new Map(),type=new Map(),edges=new Map();
+ list.forEach(e=>{const ents=[...e.people.map(n=>["person",n]),...e.organizations.map(n=>["org",n])];
+  ents.forEach(([t,n])=>{freq.set(n,(freq.get(n)||0)+1);type.set(n,t);});
+  for(let i=0;i<ents.length;i++)for(let j=i+1;j<ents.length;j++){const k=[ents[i][1],ents[j][1]].sort().join("|");edges.set(k,(edges.get(k)||0)+1);}});
+ const nodes=[...freq.entries()].sort((a,b)=>b[1]-a[1]).slice(0,22);
+ if(!nodes.length){$("network").innerHTML="<p class='small'>No entities in the current filter.</p>";return;}
+ const W=900,H=520,cx=W/2,cy=H/2,R=Math.min(W,H)/2-90,pos=new Map();
+ nodes.forEach(([n],i)=>{const a=(i/nodes.length)*Math.PI*2-Math.PI/2;pos.set(n,[cx+R*Math.cos(a),cy+R*Math.sin(a)]);});
+ let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Entity relationship network">`;
+ edges.forEach((w,k)=>{const[a,b]=k.split("|");if(pos.has(a)&&pos.has(b)){const[x1,y1]=pos.get(a),[x2,y2]=pos.get(b);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#b9c7de" stroke-width="${Math.min(1+w,5)}"/>`;}});
+ nodes.forEach(([n,c])=>{const[x,y]=pos.get(n),r=8+c*3,col=type.get(n)==="person"?"#c93031":"#2563eb";
+  s+=`<g class="node" data-entity="${esc(n)}" data-type="${type.get(n)}" style="cursor:pointer"><circle cx="${x}" cy="${y}" r="${r}" fill="${col}" opacity="0.85"><title>${esc(n)} — ${c} event(s)</title></circle><text x="${x}" y="${y-r-4}" text-anchor="middle" font-size="11" fill="#16233c">${esc(n.length>26?n.slice(0,25)+"…":n)}</text></g>`;});
+ s+="</svg><p class='small'><span style='color:#c93031'>●</span> person &nbsp; <span style='color:#2563eb'>●</span> organization</p>";
+ $("network").innerHTML=s;
+ document.querySelectorAll(".node").forEach(g=>g.addEventListener("click",()=>{const t=g.dataset.type,n=g.dataset.entity;
+   if(t==="person")$("fPerson").value=n;else $("fOrg").value=n;render();window.scrollTo({top:0,behavior:"smooth"});}));
+}
+function openDetail(id){
+ const e=EVENTS.find(x=>x.id===id);if(!e)return;
+ $("detailBody").innerHTML=`${badge(e)} <span class="meta">${fmtDate(e)} · ${esc(e.category)}</span>
+ <h3>${esc(e.title)}</h3><p>${esc(e.summary)}</p>
+ ${e.money_usd!=null?`<p><span class="money">${fmt$(e.money_usd)}</span><br><span class="small">${esc(e.money_note)}</span></p>`:""}
+ <p><b>People:</b> ${e.people.map(esc).join(", ")||"—"}<br><b>Organizations:</b> ${e.organizations.map(esc).join(", ")||"—"}</p>
+ <p><b>Sources (original reporting):</b></p><ul>${e.sources.map(s=>`<li><a href="${s.url}" target="_blank" rel="noopener">${esc(s.name)}</a></li>`).join("")}</ul>
+ <p class="small">Status meaning: ${esc(DATA.status_definitions[e.status])}</p>
+ <button class="primary" onclick="document.getElementById('detail').close()">Close</button>`;
+ $("detail").showModal();
+}
+["q","fPerson","fOrg","fCat","fStatus","fFrom","fTo"].forEach(id=>$(id).addEventListener("input",render));
+$("reset").addEventListener("click",()=>{["q","fPerson","fOrg","fCat","fStatus","fFrom","fTo"].forEach(id=>$(id).value="");render();});
+render();
+</script>
+</body>
+</html>
